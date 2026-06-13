@@ -1,0 +1,58 @@
+# Tera Harness — Lane Configuration
+
+lanes:
+  scout:
+    max_parallel: 3
+    timeout_minutes: 10
+    toolsets: [web, terminal, file, search]
+    schedule: "every 4h"
+    roles: [leaf]
+
+  research:
+    max_parallel: 2
+    timeout_minutes: 15
+    toolsets: [web, terminal, file, search, skills]
+    schedule: "on-demand"
+    roles: [leaf]
+
+  fulfill:
+    max_parallel: 1
+    timeout_minutes: 30
+    toolsets: [terminal, file, skills, google-workspace]
+    schedule: "on-demand"
+    roles: [leaf]
+
+  delivery:
+    max_parallel: 0
+    timeout_minutes: 5
+    toolsets: [telegram, file, google-workspace]
+    schedule: "on-demand"
+    roles: [leaf]
+
+  dispatcher:
+    max_parallel: 1
+    timeout_minutes: 1
+    toolsets: [terminal, file, telegram]
+    schedule: "every 30s"
+    roles: [orchestrator]
+
+  sweeper:
+    max_parallel: 1
+    timeout_minutes: 2
+    toolsets: [terminal, file, telegram]
+    schedule: "every 5m"
+    roles: [orchestrator]
+
+pipelines:
+  price-monitor:
+    description: "Мониторинг цен IEK на конкурентных площадках"
+    scouts: [avs, ankron, electric]
+    research_lanes: [price, specs, market]
+    scoring_rubric:
+      price_weight: 0.4
+      specs_weight: 0.2
+      market_weight: 0.4
+    thresholds:
+      alert: 0.7
+      report: 0.4
+      ignore: 0.0
